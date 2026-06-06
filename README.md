@@ -24,7 +24,13 @@ The objective of this project is to evaluate various imbalance handling techniqu
 
 ## Dataset
 
-**Credit Card Fraud Detection Dataset**
+**Credit Card Fraud Detection Dataset:kaggle**
+
+
+Due to GitHub file size limitations, the dataset is not included in this repository.
+Dataset source:
+https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+
 
 - Total Transactions: 284,807
 - Fraudulent Transactions: 492
