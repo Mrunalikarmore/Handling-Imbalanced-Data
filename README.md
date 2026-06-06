@@ -158,10 +158,6 @@ Therefore, Precision, Recall, and F1 Score provide more meaningful insights into
 - Imbalanced-Learn
 
 ---
-
-## Project Structure
-
-
 If you found this project helpful, consider giving it a star.
 
 Thank you for visiting this repository!
