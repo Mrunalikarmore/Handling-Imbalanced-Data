@@ -45,77 +45,136 @@ This represents a highly imbalanced classification problem.
 
 ---
 
-## Techniques Implemented
+# 📈 Techniques Implemented
 
-### 1. Baseline Logistic Regression
+## Baseline Model
 
-A Logistic Regression model was trained on the original imbalanced dataset to establish baseline performance.
+A model trained on the original imbalanced dataset without applying any balancing technique.
 
----
-
-### 2. Random Undersampling
-
-Randomly reduces the majority class until both classes contain equal samples.
-
-**Advantages**
-- Simple implementation
-- Faster training
-
-**Disadvantages**
-- Information loss
-- Discards valuable majority-class data
+Purpose:
+- Establish a benchmark.
+- Understand how class imbalance affects model performance.
 
 ---
 
-### 3. Random Oversampling
+## 1️⃣ Random Undersampling
 
-Duplicates minority-class observations until both classes are balanced.
+### Description
 
-**Advantages**
-- Retains all original data
+Randomly removes observations from the majority class until class balance is achieved.
 
-**Disadvantages**
-- Risk of overfitting
-- Creates duplicate observations
+### Advantages
 
----
+✅ Fast training
 
-### 4. SMOTE
+✅ Easy implementation
 
-Synthetic Minority Oversampling Technique.
+✅ Reduces dataset size
 
-Creates synthetic minority-class samples instead of duplicating existing observations.
+### Limitations
 
-**Advantages**
-- Reduces overfitting
-- Generates new minority-class examples
+❌ Loss of information
 
-**Disadvantages**
-- May introduce noisy synthetic samples
+❌ May remove useful patterns
 
 ---
 
-### 5. Balanced Random Forest
+## 2️⃣ Random Oversampling
 
-An ensemble learning technique designed specifically for imbalanced datasets.
+### Description
 
-For each tree:
-- Retains all minority-class samples
-- Randomly samples an equal number of majority-class samples
-- Trains a balanced decision tree
+Randomly duplicates minority-class samples to balance the dataset.
 
-Final predictions are generated using majority voting.
+### Advantages
+
+✅ No data loss
+
+✅ Improves minority-class representation
+
+### Limitations
+
+❌ Can lead to overfitting
+
+❌ Creates duplicate records
 
 ---
 
-### 6. Class Weighting
+## 3️⃣ SMOTE (Synthetic Minority Oversampling Technique)
 
-Instead of modifying the dataset, higher penalties are assigned to minority-class misclassifications during training.
+### Description
 
-**Advantages**
-- No data duplication
-- No information loss
-- Easy to implement
+Generates synthetic minority-class samples using nearest-neighbor interpolation.
+
+### Advantages
+
+✅ Better generalization
+
+✅ Reduces overfitting compared to oversampling
+
+✅ Creates new minority-class examples
+
+### Limitations
+
+❌ Computationally expensive
+
+❌ Can introduce noisy samples
+
+---
+
+## 4️⃣ Ensemble Learning (Random Forest)
+
+### Description
+
+Uses multiple decision trees and combines their predictions to improve performance on imbalanced datasets.
+
+### Advantages
+
+✅ Robust performance
+
+✅ Handles complex patterns
+
+✅ Less prone to overfitting
+
+### Limitations
+
+❌ Higher computational cost
+
+❌ Less interpretable than simpler models
+
+---
+
+## 5️⃣ Class Weights
+
+### Description
+
+Assigns higher penalties to errors made on minority-class samples during training.
+
+### Advantages
+
+✅ No modification of original data
+
+✅ Preserves data distribution
+
+✅ Easy implementation
+
+### Limitations
+
+❌ May require parameter tuning
+
+❌ Effectiveness varies across datasets
+
+---
+# 🎯 Key Learnings
+
+Through this project, I learned:
+
+- Accuracy can be misleading on imbalanced datasets.
+- Recall and F1-Score are often more important than accuracy.
+- Different balancing techniques affect model performance differently.
+- There is no single best solution for every dataset.
+- The choice depends on the business problem and dataset characteristics.
+
+
 
 ---
 
@@ -127,7 +186,6 @@ The following metrics were used to evaluate model performance:
 - Precision
 - Recall
 - F1 Score
-- Confusion Matrix
 
 ### Why Not Accuracy Alone?
 
